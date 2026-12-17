@@ -1,0 +1,7 @@
+[    0.000000] Linux version 6.6.0 (fixture)
+[    4.812345] EDAC MC0: Giving out device to module fixture_edac controller Fixture#0
+[    9.100000] pcieport 0000:3a:00.0: AER: enabled with IRQ 120
+[862010.250000] pcieport 0000:3a:00.0: AER: Uncorrected (Fatal) error received: 0000:3b:00.0
+[862010.250100] nvidia 0000:3b:00.0: AER: PCIe Bus Error: severity=Uncorrected (Fatal), type=Transaction Layer, (Receiver ID)
+[862010.250200] nvidia 0000:3b:00.0: AER:   device [10de:0000] error status/mask=00040000/00000000
+[862010.250300] nvidia 0000:3b:00.0: AER:    [18] MalfTLP                (First)

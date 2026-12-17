@@ -1,0 +1,6 @@
+[    0.000000] Linux version 6.6.0 (fixture)
+[    4.812345] EDAC MC0: Giving out device to module fixture_edac controller Fixture#0
+[    9.100000] pcieport 0000:3a:00.0: AER: enabled with IRQ 120
+[863900.000000] CPU0: Core temperature is above threshold, cpu clock is throttled (total events = 311)
+[863900.000010] CPU1: Core temperature is above threshold, cpu clock is throttled (total events = 287)
+[863900.000020] CPU0: Package temperature is above threshold, cpu clock is throttled (total events = 598)

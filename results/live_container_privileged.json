@@ -1,0 +1,13 @@
+{
+ "kernel": "6.6.87.2-microsoft-standard-WSL2",
+ "pci_aer_devices": 0,
+ "edac_memory_controllers": 0,
+ "infiniband_ports": 0,
+ "thermal_zones": 0,
+ "cpus_with_thermal_throttle": 0,
+ "uptime_read": true,
+ "klog_source": "dev/kmsg",
+ "klog_error": null,
+ "klog_lines_read": 991,
+ "klog_hardware_events": 0
+}

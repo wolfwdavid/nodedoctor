@@ -1,0 +1,2436 @@
+{
+ "config": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "lookbacks_hours": [
+   6,
+   24
+  ],
+  "scenarios": {
+   "mild_noise": {},
+   "loud_harmless_noise": {
+    "p_loud_noise": 0.1
+   }
+  },
+  "p_fail_by_mode": {
+   "ib_flap": 0.8,
+   "ce_storm": 0.5,
+   "pcie_fatal": 0.8,
+   "xid79": 0.9,
+   "thermal": 0.3
+  },
+  "p_software_fail": 0.06,
+  "p_benign_noise": 0.3
+ },
+ "scenarios": {
+  "mild_noise": {
+   "planted_per_mode_total": {
+    "ib_flap": 20,
+    "ce_storm": 20,
+    "pcie_fatal": 20,
+    "xid79": 20,
+    "thermal": 20
+   },
+   "summary": {
+    "triage_6h": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.91,
+      "min": 0.8,
+      "max": 1.0
+     },
+     "recall@10": {
+      "mean": 0.91,
+      "min": 0.8,
+      "max": 1.0
+     },
+     "missed_by_mode": {
+      "ib_flap": 0,
+      "ce_storm": 0,
+      "pcie_fatal": 0,
+      "xid79": 5,
+      "thermal": 4
+     }
+    },
+    "triage_24h": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.9,
+      "min": 0.8,
+      "max": 1.0
+     },
+     "recall@10": {
+      "mean": 0.9,
+      "min": 0.8,
+      "max": 1.0
+     },
+     "missed_by_mode": {
+      "ib_flap": 0,
+      "ce_storm": 0,
+      "pcie_fatal": 0,
+      "xid79": 0,
+      "thermal": 10
+     }
+    },
+    "failed_job_count": {
+     "precision@5": {
+      "mean": 0.8,
+      "min": 0.6,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.4,
+      "min": 0.3,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.61,
+      "min": 0.5,
+      "max": 0.7
+     },
+     "recall@10": {
+      "mean": 0.61,
+      "min": 0.5,
+      "max": 0.7
+     },
+     "missed_by_mode": {
+      "ib_flap": 2,
+      "ce_storm": 9,
+      "pcie_fatal": 5,
+      "xid79": 6,
+      "thermal": 17
+     }
+    },
+    "hardware_only": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@10": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "missed_by_mode": {
+      "ib_flap": 0,
+      "ce_storm": 0,
+      "pcie_fatal": 0,
+      "xid79": 0,
+      "thermal": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "planted": {
+      "node049": "ib_flap",
+      "node053": "ce_storm",
+      "node005": "pcie_fatal",
+      "node033": "xid79",
+      "node065": "thermal",
+      "node062": "ib_flap",
+      "node051": "ce_storm",
+      "node038": "pcie_fatal",
+      "node061": "xid79",
+      "node045": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 111,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node005",
+        "node049",
+        "node062",
+        "node051",
+        "node033",
+        "node065",
+        "node038",
+        "node053",
+        "node022",
+        "node067"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node033",
+        "node005",
+        "node049",
+        "node062",
+        "node051",
+        "node065",
+        "node038",
+        "node053",
+        "node061",
+        "node067"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.5,
+       "recall@10": 0.5,
+       "top": [
+        "node033",
+        "node005",
+        "node049",
+        "node062",
+        "node065",
+        "node067",
+        "node042",
+        "node000",
+        "node017",
+        "node013"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node005",
+        "node038",
+        "node051",
+        "node049",
+        "node062",
+        "node053",
+        "node045",
+        "node065",
+        "node033",
+        "node061"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "planted": {
+      "node017": "ib_flap",
+      "node072": "ce_storm",
+      "node008": "pcie_fatal",
+      "node032": "xid79",
+      "node015": "thermal",
+      "node063": "ib_flap",
+      "node057": "ce_storm",
+      "node060": "pcie_fatal",
+      "node048": "xid79",
+      "node026": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 110,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node017",
+        "node072",
+        "node063",
+        "node060",
+        "node057",
+        "node032",
+        "node008",
+        "node048",
+        "node049",
+        "node026"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node017",
+        "node072",
+        "node063",
+        "node032",
+        "node060",
+        "node048",
+        "node057",
+        "node008",
+        "node078",
+        "node035"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node017",
+        "node032",
+        "node072",
+        "node048",
+        "node060",
+        "node028",
+        "node058",
+        "node063",
+        "node033",
+        "node077"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node060",
+        "node063",
+        "node072",
+        "node017",
+        "node008",
+        "node057",
+        "node015",
+        "node026",
+        "node032",
+        "node048"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "planted": {
+      "node007": "ib_flap",
+      "node011": "ce_storm",
+      "node010": "pcie_fatal",
+      "node046": "xid79",
+      "node021": "thermal",
+      "node039": "ib_flap",
+      "node032": "ce_storm",
+      "node027": "pcie_fatal",
+      "node004": "xid79",
+      "node020": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 88,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node039",
+        "node010",
+        "node027",
+        "node011",
+        "node032",
+        "node007",
+        "node020",
+        "node019",
+        "node004",
+        "node021"
+       ],
+       "missed_modes": [
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node039",
+        "node010",
+        "node027",
+        "node011",
+        "node032",
+        "node004",
+        "node007",
+        "node046",
+        "node019",
+        "node020"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.6,
+       "recall@5": 0.3,
+       "precision@10": 0.5,
+       "recall@10": 0.5,
+       "top": [
+        "node024",
+        "node039",
+        "node014",
+        "node010",
+        "node027",
+        "node072",
+        "node011",
+        "node032",
+        "node060",
+        "node068"
+       ],
+       "missed_modes": [
+        "ib_flap",
+        "thermal",
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node010",
+        "node027",
+        "node039",
+        "node011",
+        "node021",
+        "node007",
+        "node032",
+        "node020",
+        "node004",
+        "node046"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "planted": {
+      "node030": "ib_flap",
+      "node075": "ce_storm",
+      "node069": "pcie_fatal",
+      "node016": "xid79",
+      "node047": "thermal",
+      "node060": "ib_flap",
+      "node008": "ce_storm",
+      "node001": "pcie_fatal",
+      "node074": "xid79",
+      "node033": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 117,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node001",
+        "node060",
+        "node075",
+        "node069",
+        "node030",
+        "node047",
+        "node008",
+        "node074",
+        "node016",
+        "node033"
+       ],
+       "missed_modes": []
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node001",
+        "node060",
+        "node074",
+        "node075",
+        "node069",
+        "node016",
+        "node030",
+        "node047",
+        "node008",
+        "node040"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node074",
+        "node001",
+        "node060",
+        "node075",
+        "node028",
+        "node069",
+        "node016",
+        "node019",
+        "node072",
+        "node030"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node001",
+        "node069",
+        "node075",
+        "node060",
+        "node030",
+        "node047",
+        "node008",
+        "node033",
+        "node016",
+        "node074"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "planted": {
+      "node030": "ib_flap",
+      "node038": "ce_storm",
+      "node013": "pcie_fatal",
+      "node050": "xid79",
+      "node061": "thermal",
+      "node019": "ib_flap",
+      "node011": "ce_storm",
+      "node008": "pcie_fatal",
+      "node002": "xid79",
+      "node051": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 95,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node019",
+        "node038",
+        "node008",
+        "node011",
+        "node013",
+        "node030",
+        "node061",
+        "node002",
+        "node051",
+        "node049"
+       ],
+       "missed_modes": [
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node019",
+        "node038",
+        "node050",
+        "node002",
+        "node008",
+        "node011",
+        "node013",
+        "node030",
+        "node061",
+        "node051"
+       ],
+       "missed_modes": []
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node050",
+        "node014",
+        "node019",
+        "node038",
+        "node002",
+        "node072",
+        "node008",
+        "node013",
+        "node027",
+        "node032"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "ib_flap",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node008",
+        "node013",
+        "node019",
+        "node038",
+        "node030",
+        "node011",
+        "node061",
+        "node051",
+        "node002",
+        "node050"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "planted": {
+      "node079": "ib_flap",
+      "node032": "ce_storm",
+      "node045": "pcie_fatal",
+      "node067": "xid79",
+      "node003": "thermal",
+      "node059": "ib_flap",
+      "node031": "ce_storm",
+      "node006": "pcie_fatal",
+      "node020": "xid79",
+      "node014": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 105,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node079",
+        "node006",
+        "node045",
+        "node059",
+        "node031",
+        "node032",
+        "node014",
+        "node003",
+        "node067",
+        "node069"
+       ],
+       "missed_modes": [
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node079",
+        "node006",
+        "node045",
+        "node067",
+        "node059",
+        "node020",
+        "node031",
+        "node032",
+        "node014",
+        "node003"
+       ],
+       "missed_modes": []
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node067",
+        "node079",
+        "node069",
+        "node006",
+        "node014",
+        "node045",
+        "node010",
+        "node005",
+        "node059",
+        "node065"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "ce_storm",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node045",
+        "node006",
+        "node031",
+        "node079",
+        "node003",
+        "node014",
+        "node059",
+        "node032",
+        "node020",
+        "node067"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "planted": {
+      "node073": "ib_flap",
+      "node010": "ce_storm",
+      "node062": "pcie_fatal",
+      "node033": "xid79",
+      "node004": "thermal",
+      "node000": "ib_flap",
+      "node018": "ce_storm",
+      "node060": "pcie_fatal",
+      "node047": "xid79",
+      "node040": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 122,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node000",
+        "node010",
+        "node060",
+        "node073",
+        "node018",
+        "node062",
+        "node033",
+        "node004",
+        "node003",
+        "node047"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node000",
+        "node047",
+        "node010",
+        "node060",
+        "node073",
+        "node018",
+        "node033",
+        "node062",
+        "node063",
+        "node003"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.6,
+       "recall@5": 0.3,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node000",
+        "node047",
+        "node063",
+        "node010",
+        "node027",
+        "node030",
+        "node060",
+        "node073",
+        "node018",
+        "node033"
+       ],
+       "missed_modes": [
+        "pcie_fatal",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node060",
+        "node062",
+        "node010",
+        "node000",
+        "node004",
+        "node018",
+        "node073",
+        "node040",
+        "node033",
+        "node047"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "planted": {
+      "node041": "ib_flap",
+      "node019": "ce_storm",
+      "node050": "pcie_fatal",
+      "node006": "xid79",
+      "node009": "thermal",
+      "node068": "ib_flap",
+      "node012": "ce_storm",
+      "node046": "pcie_fatal",
+      "node007": "xid79",
+      "node064": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 144,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node041",
+        "node068",
+        "node012",
+        "node050",
+        "node019",
+        "node046",
+        "node009",
+        "node071",
+        "node032",
+        "node006"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node041",
+        "node068",
+        "node012",
+        "node050",
+        "node019",
+        "node007",
+        "node046",
+        "node006",
+        "node066",
+        "node071"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.6,
+       "recall@5": 0.3,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node041",
+        "node068",
+        "node046",
+        "node066",
+        "node004",
+        "node006",
+        "node012",
+        "node050",
+        "node019",
+        "node048"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node050",
+        "node068",
+        "node019",
+        "node041",
+        "node046",
+        "node012",
+        "node009",
+        "node064",
+        "node006",
+        "node007"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "planted": {
+      "node029": "ib_flap",
+      "node047": "ce_storm",
+      "node048": "pcie_fatal",
+      "node016": "xid79",
+      "node024": "thermal",
+      "node005": "ib_flap",
+      "node010": "ce_storm",
+      "node017": "pcie_fatal",
+      "node031": "xid79",
+      "node064": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 134,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node029",
+        "node048",
+        "node005",
+        "node010",
+        "node017",
+        "node016",
+        "node047",
+        "node031",
+        "node064",
+        "node024"
+       ],
+       "missed_modes": []
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node029",
+        "node048",
+        "node016",
+        "node005",
+        "node010",
+        "node031",
+        "node017",
+        "node047",
+        "node064",
+        "node070"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node029",
+        "node048",
+        "node008",
+        "node016",
+        "node010",
+        "node005",
+        "node031",
+        "node012",
+        "node044",
+        "node050"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node017",
+        "node048",
+        "node005",
+        "node029",
+        "node064",
+        "node047",
+        "node024",
+        "node010",
+        "node016",
+        "node031"
+       ],
+       "missed_modes": []
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "planted": {
+      "node059": "ib_flap",
+      "node078": "ce_storm",
+      "node047": "pcie_fatal",
+      "node034": "xid79",
+      "node017": "thermal",
+      "node023": "ib_flap",
+      "node000": "ce_storm",
+      "node043": "pcie_fatal",
+      "node064": "xid79",
+      "node079": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 120,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node043",
+        "node023",
+        "node059",
+        "node078",
+        "node047",
+        "node064",
+        "node079",
+        "node017",
+        "node034",
+        "node000"
+       ],
+       "missed_modes": []
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node034",
+        "node043",
+        "node023",
+        "node059",
+        "node078",
+        "node047",
+        "node064",
+        "node079",
+        "node017",
+        "node000"
+       ],
+       "missed_modes": []
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node034",
+        "node043",
+        "node023",
+        "node059",
+        "node079",
+        "node014",
+        "node078",
+        "node008",
+        "node035",
+        "node041"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 1.0,
+       "recall@10": 1.0,
+       "top": [
+        "node047",
+        "node078",
+        "node023",
+        "node043",
+        "node017",
+        "node079",
+        "node000",
+        "node059",
+        "node034",
+        "node064"
+       ],
+       "missed_modes": []
+      }
+     }
+    }
+   ]
+  },
+  "loud_harmless_noise": {
+   "planted_per_mode_total": {
+    "ib_flap": 20,
+    "ce_storm": 20,
+    "pcie_fatal": 20,
+    "xid79": 20,
+    "thermal": 20
+   },
+   "summary": {
+    "triage_6h": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.76,
+      "min": 0.6,
+      "max": 0.9
+     },
+     "recall@10": {
+      "mean": 0.76,
+      "min": 0.6,
+      "max": 0.9
+     },
+     "missed_by_mode": {
+      "ib_flap": 0,
+      "ce_storm": 1,
+      "pcie_fatal": 0,
+      "xid79": 12,
+      "thermal": 11
+     }
+    },
+    "triage_24h": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.84,
+      "min": 0.7,
+      "max": 0.9
+     },
+     "recall@10": {
+      "mean": 0.84,
+      "min": 0.7,
+      "max": 0.9
+     },
+     "missed_by_mode": {
+      "ib_flap": 0,
+      "ce_storm": 2,
+      "pcie_fatal": 0,
+      "xid79": 0,
+      "thermal": 14
+     }
+    },
+    "failed_job_count": {
+     "precision@5": {
+      "mean": 0.9,
+      "min": 0.6,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.45,
+      "min": 0.3,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.68,
+      "min": 0.6,
+      "max": 0.8
+     },
+     "recall@10": {
+      "mean": 0.68,
+      "min": 0.6,
+      "max": 0.8
+     },
+     "missed_by_mode": {
+      "ib_flap": 3,
+      "ce_storm": 8,
+      "pcie_fatal": 4,
+      "xid79": 4,
+      "thermal": 13
+     }
+    },
+    "hardware_only": {
+     "precision@5": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "recall@5": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "precision@10": {
+      "mean": 0.73,
+      "min": 0.6,
+      "max": 0.8
+     },
+     "recall@10": {
+      "mean": 0.73,
+      "min": 0.6,
+      "max": 0.8
+     },
+     "missed_by_mode": {
+      "ib_flap": 1,
+      "ce_storm": 0,
+      "pcie_fatal": 0,
+      "xid79": 20,
+      "thermal": 6
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "planted": {
+      "node049": "ib_flap",
+      "node053": "ce_storm",
+      "node005": "pcie_fatal",
+      "node033": "xid79",
+      "node065": "thermal",
+      "node062": "ib_flap",
+      "node051": "ce_storm",
+      "node038": "pcie_fatal",
+      "node061": "xid79",
+      "node045": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 111,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node005",
+        "node049",
+        "node062",
+        "node051",
+        "node033",
+        "node038",
+        "node053",
+        "node065",
+        "node017",
+        "node058"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node005",
+        "node049",
+        "node033",
+        "node062",
+        "node051",
+        "node061",
+        "node017",
+        "node038",
+        "node053",
+        "node065"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node033",
+        "node005",
+        "node049",
+        "node062",
+        "node012",
+        "node000",
+        "node017",
+        "node065",
+        "node051",
+        "node001"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node005",
+        "node051",
+        "node049",
+        "node062",
+        "node038",
+        "node053",
+        "node015",
+        "node041",
+        "node042",
+        "node045"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "planted": {
+      "node017": "ib_flap",
+      "node072": "ce_storm",
+      "node008": "pcie_fatal",
+      "node032": "xid79",
+      "node015": "thermal",
+      "node063": "ib_flap",
+      "node057": "ce_storm",
+      "node060": "pcie_fatal",
+      "node048": "xid79",
+      "node026": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 116,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node017",
+        "node063",
+        "node072",
+        "node057",
+        "node060",
+        "node008",
+        "node032",
+        "node047",
+        "node049",
+        "node050"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node017",
+        "node063",
+        "node072",
+        "node032",
+        "node057",
+        "node060",
+        "node048",
+        "node008",
+        "node047",
+        "node077"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node017",
+        "node032",
+        "node048",
+        "node063",
+        "node030",
+        "node057",
+        "node060",
+        "node072",
+        "node047",
+        "node004"
+       ],
+       "missed_modes": [
+        "pcie_fatal",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node060",
+        "node063",
+        "node072",
+        "node017",
+        "node008",
+        "node057",
+        "node000",
+        "node003",
+        "node013",
+        "node015"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "planted": {
+      "node007": "ib_flap",
+      "node011": "ce_storm",
+      "node010": "pcie_fatal",
+      "node046": "xid79",
+      "node021": "thermal",
+      "node039": "ib_flap",
+      "node032": "ce_storm",
+      "node027": "pcie_fatal",
+      "node004": "xid79",
+      "node020": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 100,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node039",
+        "node027",
+        "node010",
+        "node011",
+        "node032",
+        "node007",
+        "node065",
+        "node068",
+        "node009",
+        "node037"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node039",
+        "node027",
+        "node010",
+        "node004",
+        "node011",
+        "node032",
+        "node007",
+        "node046",
+        "node068",
+        "node065"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.6,
+       "recall@5": 0.3,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node068",
+        "node039",
+        "node065",
+        "node004",
+        "node027",
+        "node010",
+        "node014",
+        "node011",
+        "node020",
+        "node032"
+       ],
+       "missed_modes": [
+        "ib_flap",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node027",
+        "node010",
+        "node039",
+        "node011",
+        "node021",
+        "node032",
+        "node008",
+        "node009",
+        "node025",
+        "node037"
+       ],
+       "missed_modes": [
+        "ib_flap",
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "planted": {
+      "node030": "ib_flap",
+      "node075": "ce_storm",
+      "node069": "pcie_fatal",
+      "node016": "xid79",
+      "node047": "thermal",
+      "node060": "ib_flap",
+      "node008": "ce_storm",
+      "node001": "pcie_fatal",
+      "node074": "xid79",
+      "node033": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 119,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node001",
+        "node060",
+        "node075",
+        "node069",
+        "node030",
+        "node009",
+        "node036",
+        "node016",
+        "node065",
+        "node047"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node001",
+        "node074",
+        "node060",
+        "node075",
+        "node016",
+        "node069",
+        "node030",
+        "node025",
+        "node065",
+        "node009"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 0.8,
+       "recall@5": 0.4,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node074",
+        "node001",
+        "node060",
+        "node075",
+        "node040",
+        "node016",
+        "node025",
+        "node069",
+        "node030",
+        "node019"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node001",
+        "node069",
+        "node075",
+        "node060",
+        "node030",
+        "node047",
+        "node008",
+        "node000",
+        "node009",
+        "node035"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "planted": {
+      "node030": "ib_flap",
+      "node038": "ce_storm",
+      "node013": "pcie_fatal",
+      "node050": "xid79",
+      "node061": "thermal",
+      "node019": "ib_flap",
+      "node011": "ce_storm",
+      "node008": "pcie_fatal",
+      "node002": "xid79",
+      "node051": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 98,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node038",
+        "node019",
+        "node008",
+        "node013",
+        "node011",
+        "node030",
+        "node061",
+        "node027",
+        "node002",
+        "node021"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node038",
+        "node019",
+        "node050",
+        "node008",
+        "node002",
+        "node013",
+        "node011",
+        "node030",
+        "node061",
+        "node014"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node050",
+        "node038",
+        "node019",
+        "node002",
+        "node008",
+        "node057",
+        "node072",
+        "node013",
+        "node047",
+        "node061"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "ib_flap",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node008",
+        "node013",
+        "node019",
+        "node038",
+        "node030",
+        "node011",
+        "node061",
+        "node021",
+        "node025",
+        "node027"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "planted": {
+      "node079": "ib_flap",
+      "node032": "ce_storm",
+      "node045": "pcie_fatal",
+      "node067": "xid79",
+      "node003": "thermal",
+      "node059": "ib_flap",
+      "node031": "ce_storm",
+      "node006": "pcie_fatal",
+      "node020": "xid79",
+      "node014": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 105,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node045",
+        "node079",
+        "node006",
+        "node031",
+        "node059",
+        "node032",
+        "node003",
+        "node014",
+        "node067",
+        "node061"
+       ],
+       "missed_modes": [
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node045",
+        "node079",
+        "node006",
+        "node031",
+        "node067",
+        "node059",
+        "node020",
+        "node032",
+        "node003",
+        "node028"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node045",
+        "node079",
+        "node006",
+        "node067",
+        "node003",
+        "node028",
+        "node014",
+        "node065",
+        "node069",
+        "node016"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "ce_storm",
+        "ib_flap",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node045",
+        "node006",
+        "node031",
+        "node079",
+        "node003",
+        "node014",
+        "node059",
+        "node032",
+        "node000",
+        "node034"
+       ],
+       "missed_modes": [
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "planted": {
+      "node073": "ib_flap",
+      "node010": "ce_storm",
+      "node062": "pcie_fatal",
+      "node033": "xid79",
+      "node004": "thermal",
+      "node000": "ib_flap",
+      "node018": "ce_storm",
+      "node060": "pcie_fatal",
+      "node047": "xid79",
+      "node040": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 113,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node000",
+        "node010",
+        "node060",
+        "node062",
+        "node073",
+        "node018",
+        "node033",
+        "node068",
+        "node004",
+        "node066"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node000",
+        "node047",
+        "node010",
+        "node060",
+        "node033",
+        "node062",
+        "node073",
+        "node018",
+        "node068",
+        "node003"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node000",
+        "node047",
+        "node010",
+        "node033",
+        "node060",
+        "node062",
+        "node063",
+        "node068",
+        "node073",
+        "node011"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node060",
+        "node062",
+        "node010",
+        "node000",
+        "node004",
+        "node018",
+        "node073",
+        "node005",
+        "node007",
+        "node017"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "planted": {
+      "node041": "ib_flap",
+      "node019": "ce_storm",
+      "node050": "pcie_fatal",
+      "node006": "xid79",
+      "node009": "thermal",
+      "node068": "ib_flap",
+      "node012": "ce_storm",
+      "node046": "pcie_fatal",
+      "node007": "xid79",
+      "node064": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 136,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node041",
+        "node068",
+        "node050",
+        "node012",
+        "node019",
+        "node046",
+        "node009",
+        "node031",
+        "node032",
+        "node045"
+       ],
+       "missed_modes": [
+        "thermal",
+        "xid79",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node041",
+        "node068",
+        "node050",
+        "node012",
+        "node007",
+        "node019",
+        "node046",
+        "node006",
+        "node009",
+        "node031"
+       ],
+       "missed_modes": [
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node046",
+        "node041",
+        "node006",
+        "node050",
+        "node068",
+        "node007",
+        "node012",
+        "node013",
+        "node066",
+        "node019"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node050",
+        "node068",
+        "node019",
+        "node041",
+        "node046",
+        "node012",
+        "node009",
+        "node064",
+        "node028",
+        "node030"
+       ],
+       "missed_modes": [
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "planted": {
+      "node029": "ib_flap",
+      "node047": "ce_storm",
+      "node048": "pcie_fatal",
+      "node016": "xid79",
+      "node024": "thermal",
+      "node005": "ib_flap",
+      "node010": "ce_storm",
+      "node017": "pcie_fatal",
+      "node031": "xid79",
+      "node064": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 126,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node048",
+        "node029",
+        "node005",
+        "node010",
+        "node017",
+        "node016",
+        "node047",
+        "node004",
+        "node061",
+        "node072"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal",
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node048",
+        "node029",
+        "node016",
+        "node005",
+        "node010",
+        "node031",
+        "node017",
+        "node047",
+        "node007",
+        "node004"
+       ],
+       "missed_modes": [
+        "thermal",
+        "thermal"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.6,
+       "recall@10": 0.6,
+       "top": [
+        "node029",
+        "node048",
+        "node016",
+        "node031",
+        "node005",
+        "node010",
+        "node018",
+        "node008",
+        "node050",
+        "node067"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "thermal",
+        "thermal"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node017",
+        "node048",
+        "node005",
+        "node029",
+        "node064",
+        "node047",
+        "node024",
+        "node010",
+        "node004",
+        "node021"
+       ],
+       "missed_modes": [
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "planted": {
+      "node059": "ib_flap",
+      "node078": "ce_storm",
+      "node047": "pcie_fatal",
+      "node034": "xid79",
+      "node017": "thermal",
+      "node023": "ib_flap",
+      "node000": "ce_storm",
+      "node043": "pcie_fatal",
+      "node064": "xid79",
+      "node079": "thermal"
+     },
+     "n_nodes": 80,
+     "n_jobs": 612,
+     "failed_jobs": 120,
+     "rankers": {
+      "triage_6h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node043",
+        "node078",
+        "node023",
+        "node059",
+        "node047",
+        "node064",
+        "node079",
+        "node017",
+        "node000",
+        "node046"
+       ],
+       "missed_modes": [
+        "xid79"
+       ]
+      },
+      "triage_24h": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.9,
+       "recall@10": 0.9,
+       "top": [
+        "node043",
+        "node034",
+        "node078",
+        "node023",
+        "node059",
+        "node064",
+        "node047",
+        "node079",
+        "node017",
+        "node015"
+       ],
+       "missed_modes": [
+        "ce_storm"
+       ]
+      },
+      "failed_job_count": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.7,
+       "recall@10": 0.7,
+       "top": [
+        "node034",
+        "node043",
+        "node059",
+        "node078",
+        "node079",
+        "node017",
+        "node023",
+        "node008",
+        "node015",
+        "node041"
+       ],
+       "missed_modes": [
+        "ce_storm",
+        "pcie_fatal",
+        "xid79"
+       ]
+      },
+      "hardware_only": {
+       "precision@5": 1.0,
+       "recall@5": 0.5,
+       "precision@10": 0.8,
+       "recall@10": 0.8,
+       "top": [
+        "node043",
+        "node047",
+        "node078",
+        "node017",
+        "node023",
+        "node079",
+        "node000",
+        "node059",
+        "node002",
+        "node019"
+       ],
+       "missed_modes": [
+        "xid79",
+        "xid79"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

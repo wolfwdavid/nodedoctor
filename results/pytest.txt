@@ -1,0 +1,49 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- <project>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 39 items
+
+tests/test_classify.py::test_healthy_node_has_only_info_findings PASSED  [  2%]
+tests/test_classify.py::test_each_failure_mode_is_classified[ib_flap-infiniband-critical-drain-/sys/class/infiniband/mlx5_0/ports/1/counters link_downed] PASSED [  5%]
+tests/test_classify.py::test_each_failure_mode_is_classified[ce_storm-memory-critical-replace_part-/sys/devices/system/edac/mc/mc0 ce_count] PASSED [  7%]
+tests/test_classify.py::test_each_failure_mode_is_classified[pcie_fatal_gpu-pci-critical-drain-aer_dev_fatal MalfTLP] PASSED [ 10%]
+tests/test_classify.py::test_each_failure_mode_is_classified[xid79_gpu_off_bus-gpu-critical-drain-NVRM: Xid (0000:5e:00): 79] PASSED [ 12%]
+tests/test_classify.py::test_each_failure_mode_is_classified[thermal_throttle-thermal-warning-watch-/sys/class/thermal/thermal_zone0/temp: 96000] PASSED [ 15%]
+tests/test_classify.py::test_ce_storm_names_the_dimm PASSED              [ 17%]
+tests/test_classify.py::test_fatal_pcie_on_gpu_mentions_nvidia_and_log_line_is_separate_finding PASSED [ 20%]
+tests/test_classify.py::test_thermal_fixture_reports_zone_counters_and_log PASSED [ 23%]
+tests/test_classify.py::test_delta_between_two_snapshots PASSED          [ 25%]
+tests/test_classify.py::test_unchanged_counters_and_old_log_lines_are_not_reported_again[ib_flap] PASSED [ 28%]
+tests/test_classify.py::test_unchanged_counters_and_old_log_lines_are_not_reported_again[ce_storm] PASSED [ 30%]
+tests/test_classify.py::test_unchanged_counters_and_old_log_lines_are_not_reported_again[pcie_fatal_gpu] PASSED [ 33%]
+tests/test_classify.py::test_unchanged_counters_and_old_log_lines_are_not_reported_again[xid79_gpu_off_bus] PASSED [ 35%]
+tests/test_classify.py::test_log_event_time_is_boot_plus_timestamp PASSED [ 38%]
+tests/test_classify.py::test_reboot_between_snapshots_counts_from_boot PASSED [ 41%]
+tests/test_classify.py::test_memory_thresholds_and_uncorrectable PASSED  [ 43%]
+tests/test_classify.py::test_ib_port_not_active_and_single_link_down PASSED [ 46%]
+tests/test_classify.py::test_critical_trip_point_drains PASSED           [ 48%]
+tests/test_classify.py::test_xid_table_application_fault_and_unknown_code PASSED [ 51%]
+tests/test_collectors.py::test_pci_aer_parses_counts_and_ids PASSED      [ 53%]
+tests/test_collectors.py::test_pci_devices_without_aer_are_skipped PASSED [ 56%]
+tests/test_collectors.py::test_edac_counts_and_dimm_labels PASSED        [ 58%]
+tests/test_collectors.py::test_infiniband_state_and_counters PASSED      [ 61%]
+tests/test_collectors.py::test_thermal_zones_trips_and_throttle_counts PASSED [ 64%]
+tests/test_collectors.py::test_klog_healthy_has_no_hardware_events PASSED [ 66%]
+tests/test_collectors.py::test_klog_xid PASSED                           [ 69%]
+tests/test_collectors.py::test_klog_xid_accepts_pci_prefix PASSED        [ 71%]
+tests/test_collectors.py::test_klog_aer_mce_edac_throttle PASSED         [ 74%]
+tests/test_collectors.py::test_collect_on_empty_root_does_not_crash PASSED [ 76%]
+tests/test_collectors.py::test_collect_reads_hostname_and_uptime PASSED  [ 79%]
+tests/test_triage.py::test_node_with_finding_before_failures_outranks_bystanders PASSED [ 82%]
+tests/test_triage.py::test_finding_outside_lookback_or_after_failure_does_not_count PASSED [ 84%]
+tests/test_triage.py::test_completed_jobs_and_severity_weights PASSED    [ 87%]
+tests/test_triage.py::test_generated_snapshots_match_collector_schema PASSED [ 89%]
+tests/test_triage.py::test_every_planted_mode_produces_a_finding_by_the_last_snapshot PASSED [ 92%]
+tests/test_triage.py::test_triage_reads_fleet_directory_and_ranks_a_planted_node_first PASSED [ 94%]
+tests/test_triage.py::test_evaluate_reports_metrics_for_all_rankers PASSED [ 97%]
+tests/test_triage.py::test_loud_harmless_noise_gives_unplanted_nodes_warning_findings PASSED [100%]
+
+============================= 39 passed in 18.60s =============================

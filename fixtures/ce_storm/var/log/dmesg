@@ -1,0 +1,6 @@
+[    0.000000] Linux version 6.6.0 (fixture)
+[    4.812345] EDAC MC0: Giving out device to module fixture_edac controller Fixture#0
+[    9.100000] pcieport 0000:3a:00.0: AER: enabled with IRQ 120
+[861200.100000] EDAC MC0: 1 CE memory read error on CPU_SrcID#0_Ha#0_Chan#1_DIMM#0 (channel:1 slot:0 page:0x1f2e3d offset:0x40 grain:32 syndrome:0x0)
+[861200.100500] mce: [Hardware Error]: Machine check events logged
+[861203.400000] EDAC MC0: 1 CE memory read error on CPU_SrcID#0_Ha#0_Chan#1_DIMM#0 (channel:1 slot:0 page:0x1f2e3d offset:0x40 grain:32 syndrome:0x0)

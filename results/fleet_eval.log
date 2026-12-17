@@ -1,0 +1,9 @@
+mild_noise           triage_6h         {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 0.91, 'recall@10': 0.91}
+mild_noise           triage_24h        {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 0.9, 'recall@10': 0.9}
+mild_noise           failed_job_count  {'precision@5': 0.8, 'recall@5': 0.4, 'precision@10': 0.61, 'recall@10': 0.61}
+mild_noise           hardware_only     {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 1.0, 'recall@10': 1.0}
+loud_harmless_noise  triage_6h         {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 0.76, 'recall@10': 0.76}
+loud_harmless_noise  triage_24h        {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 0.84, 'recall@10': 0.84}
+loud_harmless_noise  failed_job_count  {'precision@5': 0.9, 'recall@5': 0.45, 'precision@10': 0.68, 'recall@10': 0.68}
+loud_harmless_noise  hardware_only     {'precision@5': 1.0, 'recall@5': 0.5, 'precision@10': 0.73, 'recall@10': 0.73}
+wrote results/fleet_eval.json
